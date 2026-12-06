@@ -305,3 +305,96 @@ html.still *, html.still *::before, html.still *::after { animation: none !impor
   .status > :nth-last-child(-n+2) { display: none; }
 }
 
+
+/* =========================================================
+   Theme: arasaka — corporate cyberpunk (black · red · white)
+   Same layout, terminal and ASCII field; only the skin changes.
+   ========================================================= */
+html[data-theme="arasaka"] {
+  --bg0h: #050506; --bg0: #0b0a0c; --bg1: #151216; --bg2: #2a1c20; --bg3: #43292f;
+  --gray: #6a6062; --fg4: #8c8284; --fg3: #aaa1a3; --fg2: #d4cccd; --fg: #ece8e8; --fg0: #ffffff;
+  --red: #ff2b3d; --orange: #ff2b3d; --yellow: #ff7a85; --green: #29e3b0;
+  --aqua: #2de2e6; --blue: #4fb3ff; --purple: #ff4fa3;
+  --glass: rgba(9, 7, 9, .74);
+  --line: rgba(255, 43, 61, .20);
+  --display: "Rajdhani", var(--mono);
+  --cut: 14px;
+}
+html[data-theme="arasaka"] body { letter-spacing: .01em; }
+
+/* Background: red heat from below, cold corporate black above, CRT scanlines on top */
+html[data-theme="arasaka"] .bg {
+  background:
+    radial-gradient(ellipse 120% 55% at 50% 118%, rgba(255, 30, 50, .26), transparent 62%),
+    radial-gradient(ellipse 70% 45% at 85% -5%, rgba(45, 226, 230, .07), transparent 70%),
+    linear-gradient(to bottom, #050506, #12060a);
+}
+html[data-theme="arasaka"] .shade {
+  background:
+    radial-gradient(ellipse 46% 38% at 50% 34%, rgba(5, 5, 6, .80), rgba(5, 5, 6, .25) 70%, transparent),
+    radial-gradient(ellipse 100% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, .62));
+}
+html[data-theme="arasaka"] .shade::after {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, .028) 0 1px, transparent 1px 3px);
+  mix-blend-mode: overlay;
+}
+
+/* Lock screen: condensed display type, red signal, an occasional glitch */
+html[data-theme="arasaka"] .lock { text-shadow: 0 0 22px rgba(255, 43, 61, .25); }
+html[data-theme="arasaka"] .lock::before {
+  content: "荒坂 // ARASAKA NETSEC — SUBNET 02 — 接続中";
+  display: block; margin-bottom: 1.1em; font-size: 11px; letter-spacing: .42em; color: var(--red); opacity: .8;
+}
+html[data-theme="arasaka"] .date { text-transform: uppercase; letter-spacing: .36em; }
+html[data-theme="arasaka"] .clock {
+  font-family: var(--display); font-weight: 600; letter-spacing: .01em; text-transform: uppercase;
+  text-shadow: 0 0 1px #fff, 0 0 26px rgba(255, 43, 61, .35);
+  animation: glitch 7s steps(1) infinite;
+}
+html[data-theme="arasaka"] .clock .colon { font-weight: 500; font-size: .8em; vertical-align: .06em; }
+html[data-theme="arasaka"] .greet::before { content: "> "; color: var(--red); }
+html[data-theme="arasaka"] .cursor { border-radius: 0; box-shadow: 0 0 10px rgba(255, 43, 61, .6); }
+@keyframes glitch {
+  0%, 93.9%, 96.1%, 100% { transform: none; text-shadow: 0 0 1px #fff, 0 0 26px rgba(255, 43, 61, .35); }
+  94% { transform: translateX(-3px) skewX(-4deg); text-shadow: 3px 0 #ff2b3d, -3px 0 #2de2e6; }
+  95% { transform: translateX(2px); text-shadow: -2px 0 #ff2b3d, 2px 0 #2de2e6; }
+  96% { transform: translateX(-1px); text-shadow: 1px 0 #ff2b3d, -1px 0 #2de2e6; }
+}
+html.still[data-theme="arasaka"] .clock { animation: none; }
+
+/* Hardware, not glass: chamfered corners, hairline red frame, corner brackets */
+html[data-theme="arasaka"] .term {
+  border-radius: 0; border-color: rgba(255, 43, 61, .32);
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255, 43, 61, .06), inset 0 1px 0 rgba(255, 255, 255, .04);
+}
+html[data-theme="arasaka"] .term::before, html[data-theme="arasaka"] .term::after {
+  content: ""; position: absolute; width: 18px; height: 18px; pointer-events: none; border: 2px solid var(--red);
+}
+html[data-theme="arasaka"] .term::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+html[data-theme="arasaka"] .term::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+html[data-theme="arasaka"] .term-bar { background: linear-gradient(90deg, rgba(255, 43, 61, .14), transparent 45%); }
+html[data-theme="arasaka"] .lights { gap: 4px; }
+html[data-theme="arasaka"] .lights i { width: 14px; height: 4px; border-radius: 0; background: var(--red); box-shadow: 0 0 8px rgba(255, 43, 61, .7); }
+html[data-theme="arasaka"] .lights i:nth-child(2) { background: rgba(255, 43, 61, .45); box-shadow: none; }
+html[data-theme="arasaka"] .lights i:nth-child(3) { background: rgba(255, 43, 61, .18); box-shadow: none; }
+html[data-theme="arasaka"] .term-title { text-transform: uppercase; letter-spacing: .18em; font-size: 11.5px; }
+html[data-theme="arasaka"] .term-title::after { content: "  //  荒坂"; color: var(--red); }
+
+/* Square, technical controls */
+html[data-theme="arasaka"] :is(.corner, .term-btn, .prompt, .sugg, .sugg li, .bm, .bm .mono, .s-ico.mono, .bm-form, .btn,
+  kbd, .editor, .settings, .group, .segmented, .segmented button, .status) { border-radius: 2px; }
+html[data-theme="arasaka"] :is(.corner, .status) { background: rgba(9, 7, 9, .7); }
+html[data-theme="arasaka"] .corner:hover, html[data-theme="arasaka"] .corner[aria-expanded="true"] { background: rgba(255, 43, 61, .12); }
+html[data-theme="arasaka"] :is(.term-btn:hover, .term-btn[aria-expanded="true"], .bm:hover, .bm:focus-visible) { background: rgba(255, 43, 61, .10); }
+html[data-theme="arasaka"] .prompt { background: rgba(0, 0, 0, .45); }
+html[data-theme="arasaka"] .prompt:focus-within { border-color: rgba(255, 43, 61, .55); background: rgba(0, 0, 0, .6); box-shadow: 0 0 0 1px rgba(255, 43, 61, .15), 0 0 18px rgba(255, 43, 61, .12); }
+html[data-theme="arasaka"] .bm .mono { background: rgba(0, 0, 0, .6); box-shadow: inset 0 0 0 1px rgba(255, 43, 61, .22); }
+html[data-theme="arasaka"] :is(.sugg, .editor) { background: rgba(10, 8, 10, .97); }
+html[data-theme="arasaka"] .settings { background: rgba(10, 8, 10, .92); }
+html[data-theme="arasaka"] :is(kbd, .btn, .s-ico.mono, .group) { background: rgba(255, 43, 61, .06); }
+html[data-theme="arasaka"] .segmented { background: rgba(0, 0, 0, .55); }
+html[data-theme="arasaka"] .status { text-transform: uppercase; letter-spacing: .12em; font-size: 11px; }
+html[data-theme="arasaka"] .status::before { content: "■"; color: var(--red); margin-right: 2px; animation: blink 1.6s steps(1) infinite; }
+html.still[data-theme="arasaka"] .status::before { animation: none; }

@@ -9,11 +9,14 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..700&family=Rajdhani:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>
   // Animations off before the first paint if you turned them off (or the system asks for less motion).
   try {
+    // Theme too, so a reload never flashes the other palette.
+    const t = (JSON.parse(localStorage.getItem('terminal-settings') || '{}') || {}).theme;
+    if (t === 'arasaka') document.documentElement.dataset.theme = t;
     const a = localStorage.getItem('terminal-anim');
     if (a === '0' || (a === null && matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.classList.add('still');
   } catch (e) {}
@@ -87,6 +90,10 @@
   <h2 class="sheet-title"><span class="ps1">❯</span> ajustes</h2>
 
   <div class="group">
+    <div class="row">
+      <span>tema</span>
+      <span class="segmented" data-set="theme"><button type="button" data-val="gruvbox">gruvbox</button><button type="button" data-val="arasaka">arasaka</button></span>
+    </div>
     <div class="row">
       <label for="night-amt">luz nocturna</label>
       <span class="row-v"><input type="range" id="night-amt" min="0" max="100" step="5"><output id="night-out">—</output></span>

@@ -15,15 +15,19 @@
 
   // ---------- Settings ----------
   const SET_KEY = 'terminal-settings';
-  const DEFAULTS = { night: 45, field: 75, name: '', h24: true, icons: 'glyph', sys: true };
+  const DEFAULTS = { theme: 'gruvbox', night: 45, field: 75, name: '', h24: true, icons: 'glyph', sys: true };
   let S = { ...DEFAULTS };
   try { S = { ...DEFAULTS, ...JSON.parse(store.get(SET_KEY) || '{}') }; } catch {}
   if (S.icons !== 'glyph' && S.icons !== 'letter') S.icons = 'glyph';
+  if (S.theme !== 'gruvbox' && S.theme !== 'arasaka') S.theme = 'gruvbox';
   const save = () => store.set(SET_KEY, JSON.stringify(S));
   // The inline script in index.html applied html.still before the first paint; this is the source of truth after.
   let anim = !root.classList.contains('still');
 
+  const THEME_COLOR = { gruvbox: '#1d2021', arasaka: '#050506' };
   const apply = () => {
+    if (S.theme === 'arasaka') root.dataset.theme = 'arasaka'; else delete root.dataset.theme;
+    document.querySelector('meta[name="theme-color"]').content = THEME_COLOR[S.theme];
     root.style.setProperty('--night', (S.night / 100).toFixed(2));
     root.style.setProperty('--field', (S.field / 100).toFixed(2));
     root.classList.toggle('still', !anim);
@@ -40,10 +44,13 @@
   // ---------- Background: ASCII embers ----------
   // A domain-warped noise field drawn as characters, drifting upward like smoke over embers.
   // Characters come from a pre-rendered atlas (one sprite per intensity level), ~12 fps.
+  // Each theme has its own characters and tones (same count, so the field itself is shared).
   const field = $('field'), fx = field.getContext('2d');
-  const RAMP = ' .·:;-=+*#%@';
-  const TONES = ['#3c3836', '#504945', '#665c54', '#7c6f64', '#928374', '#a89984', '#bdae93', '#d79921', '#fabd2f', '#fe8019', '#fe8019'];
-  const LEVELS = RAMP.length - 1;
+  const FIELDS = {
+    gruvbox: { ramp: ' .·:;-=+*#%@', tones: ['#3c3836', '#504945', '#665c54', '#7c6f64', '#928374', '#a89984', '#bdae93', '#d79921', '#fabd2f', '#fe8019', '#fe8019'] },
+    arasaka: { ramp: ' .·:-+=*≡#▒▓', tones: ['#24090d', '#3a0c13', '#520f19', '#6c1220', '#8a1526', '#a8182d', '#c81a33', '#e81f3a', '#ff2b3d', '#ff6b78', '#ffd5d9'] },
+  };
+  const LEVELS = FIELDS.gruvbox.ramp.length - 1;
   const FS = 14;
 
   const noise = (() => {
@@ -78,9 +85,10 @@
     atlas.width = cw * LEVELS; atlas.height = ch;
     const a = atlas.getContext('2d');
     a.font = font; a.textBaseline = 'middle'; a.textAlign = 'center';
+    const { ramp, tones } = FIELDS[S.theme];
     for (let k = 1; k <= LEVELS; k++) {
-      a.fillStyle = TONES[k - 1];
-      a.fillText(RAMP[k], (k - 1) * cw + cw / 2, ch / 2);
+      a.fillStyle = tones[k - 1];
+      a.fillText(ramp[k], (k - 1) * cw + cw / 2, ch / 2);
     }
   };
   const draw = t => {
@@ -392,6 +400,7 @@
     if (!b) return;
     S[seg.dataset.set] = b.dataset.val; save(); apply();
     if (seg.dataset.set === 'icons') decorate();
+    if (seg.dataset.set === 'theme') { build(); redrawStill(); }
   }));
 
   // ---------- Start ----------
